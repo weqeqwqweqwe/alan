@@ -32,4 +32,4 @@ setInterval(() => {
 }, 1000);
 
 /* ---------- welcome ---------- */
-setTimeout(() => toast("<b>alaNN.cloud</b> · free movement cheat · build 4.2.1"), 400);
+setTimeout(() => toast("<b>alaNN.cloud</b> · free movement cheat"), 400);
