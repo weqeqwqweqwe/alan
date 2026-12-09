@@ -1,0 +1,206 @@
+:root{
+  --bg-top:#8ea6be;
+  --bg-bottom:#5f7893;
+  --win:#4c5844;
+  --child:#3e4637;
+  --deep:#2c3325;
+  --text:#d8ded3;
+  --disabled:#a0aa95;
+  --border:#889180;
+  --border-dark:#282e22;
+  --gold:#c4b550;
+  --gold-solid:#958831;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{height:100%}
+
+body{
+  font-family:"Tahoma","Segoe UI",Verdana,sans-serif;
+  font-size:12px;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 700px at 50% 20%, rgba(255,255,255,.06), transparent 60%),
+    linear-gradient(180deg,var(--bg-top) 0%,var(--bg-bottom) 100%);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px;
+  -webkit-font-smoothing:none;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:repeating-linear-gradient(0deg, rgba(0,0,0,.035) 0 1px, transparent 1px 3px);
+  mix-blend-mode:multiply;
+}
+
+/* ============ MENU WINDOW ============ */
+.menu{
+  position:relative;
+  z-index:10;
+  width:min(700px,100%);
+  background:var(--win);
+  border:1px solid var(--border);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.06),
+    0 0 0 1px var(--border-dark),
+    0 18px 40px rgba(0,0,0,.28);
+}
+
+.titlebar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:9px 14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.06));
+  border-bottom:1px solid var(--border-dark);
+}
+.brand{
+  font-size:16px;
+  letter-spacing:.4px;
+  color:var(--text);
+  font-weight:600;
+}
+.brand span{color:var(--gold);font-weight:400}
+.build{
+  color:var(--disabled);
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.menu-body{
+  padding:20px 18px 8px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+
+/* ============ PANELS ============ */
+.panel{
+  position:relative;
+  border:1px solid rgba(40,46,34,.75);
+  background:linear-gradient(180deg,rgba(0,0,0,.045),rgba(0,0,0,.015));
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.03);
+  padding:16px 14px 14px;
+}
+.panel-label{
+  position:absolute;
+  top:-8px;
+  left:8px;
+  padding:0 5px;
+  background:var(--win);
+  color:var(--disabled);
+  font-size:10px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+
+.copy{
+  color:var(--disabled);
+  font-size:12px;
+  line-height:1.7;
+  margin-bottom:10px;
+}
+.copy:last-child{margin-bottom:0}
+.copy b{color:var(--text);font-weight:600}
+
+/* ============ DETAILS ============ */
+.kv-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:5px 0;
+  border-bottom:1px solid rgba(40,46,34,.45);
+  font-size:12px;
+  color:var(--disabled);
+}
+.kv-row:last-child{border-bottom:0}
+.kv-row span:last-child{color:var(--text)}
+.gold{color:var(--gold) !important}
+
+/* ============ DOWNLOAD ============ */
+.download-panel{padding-bottom:14px}
+
+.download-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  background:linear-gradient(180deg,#a49a3f,#8a7f30 55%,#6f6626);
+  border:1px solid #4f491b;
+  border-top-color:#d8cb6d;
+  border-left-color:#d8cb6d;
+  color:#f2ecd0;
+  text-decoration:none;
+  font-family:inherit;
+  font-size:12px;
+  letter-spacing:1.4px;
+  padding:12px;
+  text-shadow:0 1px 0 rgba(0,0,0,.45);
+  cursor:pointer;
+}
+.download-btn:hover{background:linear-gradient(180deg,#b8ad4a,#9c9139 55%,#7d732c);color:#fff}
+.download-btn:active{
+  background:#6f6626;
+  border-top-color:#4f491b;
+  border-left-color:#4f491b;
+  border-bottom-color:#d8cb6d;
+  border-right-color:#d8cb6d;
+}
+.dl-size{font-size:10px;color:#e8e2bb;opacity:.85;letter-spacing:.5px}
+
+/* ============ FOOTER ============ */
+.statusbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:5px 14px;
+  border-top:1px solid var(--border-dark);
+  background:rgba(0,0,0,.12);
+  font-size:10px;
+  color:var(--disabled);
+  letter-spacing:.3px;
+}
+.status-right .gold{letter-spacing:.6px}
+
+/* ============ TOASTS ============ */
+.toasts{
+  position:fixed;
+  top:18px;
+  left:18px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  z-index:60;
+}
+.toast{
+  background:var(--win);
+  border:1px solid var(--border);
+  border-left:2px solid var(--gold);
+  box-shadow:0 3px 10px rgba(0,0,0,.35);
+  padding:6px 10px;
+  font-size:11px;
+  color:var(--text);
+  min-width:190px;
+  animation:toast-in .18s ease-out;
+}
+.toast b{color:var(--gold)}
+.toast.out{opacity:0;transition:opacity .25s}
+@keyframes toast-in{
+  from{opacity:0;transform:translateX(-8px)}
+  to{opacity:1;transform:none}
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:520px){
+  body{padding:20px 10px}
+  .titlebar{flex-wrap:wrap;gap:4px}
+}
